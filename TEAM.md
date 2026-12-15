@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Vũ Nhật Minh (làm cá nhân)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): VNM-2A202603711
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Vũ Nhật Minh | 03711 | P1 P2 P3 P4 P5 | Làm cá nhân: cả 5 tệp `starter/`, sửa B1–B5 trong `product/`, hồ sơ và demo (MSHV đầy đủ: 2A202603711) |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
