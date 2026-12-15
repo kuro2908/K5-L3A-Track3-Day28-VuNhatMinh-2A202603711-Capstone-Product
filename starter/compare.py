@@ -1,6 +1,7 @@
 """CP4 · So có cặp trước và sau khi sửa, trên CÙNG manifest (Video L3, N20, N23)."""
 from __future__ import annotations
 
+import math
 from math import comb
 
 
@@ -32,6 +33,13 @@ def same_manifest(sha_before: str, sha_after: str, frozen_sha: str) -> bool:
     return bool(f) and b == f and a == f
 
 
+def _delta(after: float, before: float) -> float:
+    """after - before, làm tròn 4. Hai bên cùng inf (không lượt nào đạt) thì coi như không đổi."""
+    if math.isinf(after) and math.isinf(before):
+        return 0.0
+    return round(after - before, 4)
+
+
 def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, frozen_sha: str) -> dict:
     """before/after: kết quả summarize_runs. Trả bảng so sánh cho results/cp4_compare.json."""
     cb, ca = before["case_pass_hat_k"], after["case_pass_hat_k"]
@@ -41,14 +49,7 @@ def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, fro
         "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
         "paired": paired,
         "mcnemar_p": round(mcnemar_exact_p(paired["fixed"], paired["broken"]), 6),
-        "pass_hat_k_before": before["pass_hat_k"],
-        "pass_hat_k_after": after["pass_hat_k"],
         "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
-        "pass_at_1_before": before["pass_at_1"],
-        "pass_at_1_after": after["pass_at_1"],
-        "delta_pass_at_1": round(after["pass_at_1"] - before["pass_at_1"], 4),
-        "ci95_before": before["pass_hat_k_ci95"],
-        "ci95_after": after["pass_hat_k_ci95"],
-        "fixed_cases": [c for c in common if not cb[c] and ca[c]],
+        "delta_cost_per_solved_vnd": _delta(after["cost_per_solved_vnd"], before["cost_per_solved_vnd"]),
         "regressed_cases": [c for c in common if cb[c] and not ca[c]],
     }
