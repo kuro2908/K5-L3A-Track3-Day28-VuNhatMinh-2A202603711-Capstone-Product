@@ -1,0 +1,53 @@
+{
+  "before_st2": {
+    "pass_at_1": 0.95,
+    "pass_hat_k": 0.9,
+    "pass_hat_k_ci95": [
+      0.7695,
+      0.9604
+    ],
+    "total_cost_vnd": 666.396,
+    "cost_per_solved_vnd": 5.8456
+  },
+  "after_st2": {
+    "pass_at_1": 1.0,
+    "pass_hat_k": 1.0,
+    "pass_hat_k_ci95": [
+      0.9124,
+      1.0
+    ],
+    "total_cost_vnd": 666.396,
+    "cost_per_solved_vnd": 5.5533
+  },
+  "paired": {
+    "both_pass": 36,
+    "both_fail": 0,
+    "fixed": 4,
+    "broken": 0
+  },
+  "mcnemar_p": 0.125,
+  "fixed_cases": [
+    "C-001",
+    "C-024",
+    "C-028",
+    "C-034"
+  ],
+  "regressed_cases": [],
+  "table_before_st2": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 6,
+    "ACT": 0
+  },
+  "table_after_st2": {
+    "CHECKER": 0,
+    "SENSE": 0,
+    "CONTRACT": 0,
+    "KNOW": 0,
+    "DECIDE": 0,
+    "ACT": 0
+  },
+  "model_disagrees_runs": 6
+}
